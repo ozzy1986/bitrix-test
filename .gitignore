@@ -1,44 +1,72 @@
-# Bitrix .gitignore
-
-# Конфигурационные файлы с паролями и настройками
-bitrix/.settings.php
+# === Системные директории Bitrix ===
+/bitrix/
+/bitrix/cache/
+/bitrix/managed_cache/
+/bitrix/stack_cache/
+/bitrix/tmp/
+/bitrix/backup/
+/bitrix/html_pages/
+/bitrix/modules/
+/bitrix/components/
+/bitrix/admin/
+/bitrix/gadgets/
+/bitrix/wizards/
+/bitrix/templates/
+!bitrix/php_interface/     # Разрешаем init.php, если нужен
 bitrix/php_interface/dbconn.php
-bitrix/php_interface/init.php
-bitrix/.access.php
-bitrix/.htaccess
+bitrix/.settings.php
 
-# Кэш и временные файлы
-bitrix/cache/
-bitrix/managed_cache/
-bitrix/stack_cache/
-bitrix/local_cache/
-bitrix/tmp/
-bitrix/backup/
+# === Каталог upload (медиафайлы, которые заливаются пользователями) ===
+/upload/
+/thumb/
+/resize_cache/
+/upload_resize/
 
-# Логи
-bitrix/logs/
-bitrix/error_log
-
-# Загруженные файлы (кроме наших тестовых)
-upload/
-bitrix/updates/
-
-# База данных
-*.sql
-*.sqlite
-*.db
-
-# IDE файлы
-.vscode/
-.idea/
+# === Логи и временные файлы ===
+*.log
+*.bak
+*.tmp
 *.swp
 *.swo
-*~
-
-# Системные файлы
 .DS_Store
-Thumbs.db
-desktop.ini
 
-# Временные файлы проекта
+# === Настройки окружения ===
+/.env
+.env.local
+/.idea/
+/.vscode/
+node_modules/
+
+# === Системные файлы Bitrix, которые нельзя коммитить ===
+bitrix/php_interface/dbconn.php
+bitrix/.settings_extra.php
+bitrix/.access.php
+
+# === Сервисы и кеширование ===
+/local/cache/
+/local/tmp/
+/local/logs/
+/local/php_interface/cache/
+
+# === Composer / NPM ===
+vendor/
+composer.lock
+package-lock.json
+yarn.lock
+
+# === Дамп БД и резервные копии ===
+*.sql
+*.gz
+*.tar
+*.zip
+*.rar
+*.7z
+
+# === ОС и IDE ===
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# === Временные файлы проекта ===
 fix_detail_url.sql
